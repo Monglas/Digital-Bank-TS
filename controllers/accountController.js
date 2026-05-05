@@ -42,3 +42,9 @@ exports.createAccount = async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 };
+
+if (!user.isVerified) {
+  return res.status(400).json({
+    message: "User must be verified before creating account"
+  });
+}

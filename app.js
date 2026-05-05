@@ -1,23 +1,24 @@
 const express = require("express");
-const mongoose = require("mongoose");
 require("dotenv").config();
 
-const app = express(); // ✅ THIS LINE FIXES YOUR ERROR
+const connectDB = require("./config/db");
 
-// Middleware
+const userRoutes = require("./routes/userRoutes");
+const verificationRoutes = require("./routes/verificationRoutes");
+const accountRoutes = require("./routes/accountRoutes");
+const transactionRoutes = require("./routes/transactionRoutes");
+
+const app = express();
+
 app.use(express.json());
 
-// Routes
-app.use("/api", require("./routes/onboardRoutes"));
+connectDB();
 
-app.use("/api/account", require("./routes/accountRoutes"));
+app.use("/user", userRoutes);
+app.use("/verify", verificationRoutes);
+app.use("/account", accountRoutes);
+app.use("/transaction", transactionRoutes);
 
-// Connect DB
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log("DB connected"))
-  .catch(err => console.log(err));
-
-// Start server
-app.listen(5000, () => {
-  console.log("Server running on port 5000");
+app.listen(3000, () => {
+  console.log("Server running on port 3000");
 });
